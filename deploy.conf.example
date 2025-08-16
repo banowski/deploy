@@ -1,0 +1,40 @@
+SSH_CMD="bano ssh banodev"
+REMOTE_BASE_PATH="/home/public_html"
+RELEASES_DIR="releases"
+SHARED_DIR="shared"
+CURRENT_SYMLINK="current"
+WEBROOT_RELATIVE="public"
+KEEP_RELEASES=5
+USE_SYMLINK=true
+
+SHARED_DIRS=("var/log" "var/sessions" "public/media")
+SHARED_FILES=(".env.prod")
+
+BUILD_TMP="./.deploy_build"
+PACKAGE_NAME_PREFIX="sylius-deploy"
+ASSETS_BUILD_CMD="yarn encore production"
+COMPOSER_FLAGS="--no-dev --optimize-autoloader --classmap-authoritative"
+YARN_FLAGS="--frozen-lockfile"
+
+RSYNC_EXCLUDES=(".git" "tests" ".env.local" ".env.*.local" "deploy/" "README.md")
+RSYNC_EXTRA_OPTS="-az --delete"
+
+REMOTE_PHP_BIN="php"
+REMOTE_MYSQLDUMP_BIN="mysqldump"
+MIGRATIONS_ENABLED=true
+DB_BACKUP_ENABLED=true
+
+DB_HOST="localhost"
+DB_PORT=3306
+DB_NAME="db_name"
+DB_USER="db_user"
+
+ENV_FILE_SOURCE="./.env.prod"
+COPY_ENV_TO_SHARED=true
+
+REMOTE_POST_ACTIVATE_COMMANDS=(
+  "{{REMOTE_PHP_BIN}} bin/console cache:clear --env=prod --no-warmup"
+  "{{REMOTE_PHP_BIN}} bin/console cache:warmup --env=prod"
+)
+
+DRY_RUN=false
