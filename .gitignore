@@ -1,3 +1,4 @@
 /.idea
 /deploy.conf
-/deploy_build
+.rsync-excludes.build
+.rsync-excludes.deploy
