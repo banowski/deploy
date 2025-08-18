@@ -11,7 +11,7 @@ err()  { printf "%s%s%s\n" "${RED}"   "$*" "${RESET}" >&2; }
 die() { err "$*"; exit 1; }
 require_cmd() { command -v "$1" >/dev/null 2>&1 || die "Missing command: $1"; }
 ts() { date +"%Y%m%d%H%M%S"; }
-load_config() { source "${PROJECT_ROOT}/deploy/default.conf"; source "${PROJECT_ROOT}/deploy/deploy.conf"; }
+load_config() { source "${PROJECT_ROOT}/spruce/default.conf"; source "${PROJECT_ROOT}/spruce/deploy.conf"; }
 parse_ssh() { [[ -n "${SSH_CMD:-}" ]] || die "SSH_CMD not set"; SSH_HOST="${SSH_CMD##* }"; SSH_RSH="${SSH_CMD% *}"; }
 write_excludes_file() { local file="$1"; : > "$file"; shift || true; local arr=("$@"); if [[ ${#arr[@]} -eq 0 ]]; then arr=("${RSYNC_EXCLUDES[@]}"); fi; for e in "${arr[@]}"; do printf "%s\n" "$e" >> "$file"; done; }
 rsync_common_opts() { local drv=""; [[ "${DRY_RUN}" == "true" ]] && drv="--dry-run -v"; printf "%s %s --exclude-from=%s" "${RSYNC_EXTRA_OPTS}" "${drv}" "$1"; }

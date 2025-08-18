@@ -4,9 +4,9 @@ set -euo pipefail
 
 # Doctor: preflight check for deploy.conf + connectivity (local & remote)
 # Usage:
-#   ./deploy/scripts/doctor.sh              # full checks
-#   ./deploy/scripts/doctor.sh --skip-db    # skip DB check even if .env.prod exists
-#   ./deploy/scripts/doctor.sh --quick      # skip rsync dry-run & symlink test
+#   ./spruce/scripts/doctor.sh              # full checks
+#   ./spruce/scripts/doctor.sh --skip-db    # skip DB check even if .env.prod exists
+#   ./spruce/scripts/doctor.sh --quick      # skip rsync dry-run & symlink test
 
 # ---- solid path resolution ----
 SCRIPT_PATH="${BASH_SOURCE[0]:-$0}"

@@ -15,7 +15,7 @@ log "Restoring files from ${SELECTED}"
 remote_run_in_base "mkdir -p '${REMOTE_BASE_PATH}/.restore_tmp' && tar -xzf '${SELECTED}/project.tar.gz' -C '${REMOTE_BASE_PATH}/.restore_tmp'"
 remote_run_in_base "rsync -az --delete '${REMOTE_BASE_PATH}/.restore_tmp/' '${REMOTE_BASE_PATH}/${REMOTE_DEPLOY_FOLDER}/' && rm -rf '${REMOTE_BASE_PATH}/.restore_tmp'"
 
-if [[ -f "${PROJECT_ROOT}/deploy/deploy.conf" ]]; then :; fi
+if [[ -f "${PROJECT_ROOT}/spruce/deploy.conf" ]]; then :; fi
 if [[ -n "${2:-}" ]]; then :; fi
 
 if ${SSH_RSH} "${SSH_HOST}" "bash -lc 'test -f \"${REMOTE_BASE_PATH}/${REMOTE_DEPLOY_FOLDER}/.env.prod\"'"; then

@@ -6,7 +6,7 @@ load_config
 parse_ssh
 require_cmd rsync
 
-EXCLUDES_DEPLOY="${PROJECT_ROOT}/deploy/.rsync-excludes.deploy"
+EXCLUDES_DEPLOY="${PROJECT_ROOT}/spruce/.rsync-excludes.deploy"
 write_excludes_file "${EXCLUDES_DEPLOY}"
 awk '!/^(vendor|node_modules)$/' "${EXCLUDES_DEPLOY}" > "${EXCLUDES_DEPLOY}.tmp" && mv "${EXCLUDES_DEPLOY}.tmp" "${EXCLUDES_DEPLOY}"
 

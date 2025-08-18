@@ -7,7 +7,7 @@ require_cmd rsync
 require_cmd "${COMPOSER_BIN}"
 require_cmd "${YARN_BIN}"
 
-EXCLUDES_BUILD="${PROJECT_ROOT}/deploy/.rsync-excludes.build"
+EXCLUDES_BUILD="${PROJECT_ROOT}/spruce/.rsync-excludes.build"
 write_excludes_file "${EXCLUDES_BUILD}" "${RSYNC_EXCLUDES[@]}" "vendor" "node_modules" "$(basename "${BUILD_TMP}")"
 
 log "Cleaning ${BUILD_TMP}"
